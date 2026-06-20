@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroBase — Encyclopédie des composants électroniques</title>
+<meta name="description" content="105 composants électroniques documentés avec specs et cas d'usage, plus un assistant IA pour t'aider à choisir.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='18' font-size='18'%3E⚡%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#e8ebf3;
+  --ink2:#aab0c4;
+  --ink3:#6b728f;
+  --paper:#12141c;
+  --paper2:#0a0b10;
+  --paper3:#1b1e2a;
+  --paper4:#232838;
+  --line:#262b3c;
+  --line2:#343c54;
+  --blue:#4f8cff;
+  --blue-light:#152136;
+  --blue-mid:#3a5fa8;
+  --cyan:#22d3ee;
+  --green:#34d399;
+  --green-light:#0d2620;
+  --amber:#fbbf24;
+  --amber-light:#2a2210;
+  --r:10px;
+  --r-sm:6px;
+  --mono:'JetBrains Mono',monospace;
+  --shadow:0 1px 3px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.25);
+  --shadow-md:0 8px 28px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.3);
+  --glow:0 0 0 1px rgba(79,140,255,.25),0 0 24px rgba(79,140,255,.12);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--paper2);
+  color:var(--ink);
+  min-height:100vh;
+  font-size:15px;
+  line-height:1.6;
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 50% -100px, rgba(79,140,255,.08), transparent),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:auto, 48px 48px, 48px 48px;
+  background-attachment:fixed;
+}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+
+/* ── NAV ── */
+nav{
+  background:rgba(10,11,16,.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:100;
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  padding:0 20px;
+  height:60px;
+  display:flex;align-items:center;gap:16px;
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;font-size:19px;
+  color:var(--ink);
+  text-decoration:none;
+  display:flex;align-items:center;gap:9px;
+  flex-shrink:0;
+  letter-spacing:-.01em;
+}
+.logo-dot{
+  width:26px;height:26px;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  border-radius:7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#08090d;font-size:13px;font-weight:700;
+  box-shadow:0 0 16px rgba(79,140,255,.45);
+}
+.nav-links{
+  display:flex;align-items:center;gap:4px;
+  margin-left:8px;
+}
+.nav-link{
+  font-size:13.5px;color:var(--ink2);text-decoration:none;
+  padding:7px 11px;border-radius:var(--r-sm);
+  transition:color .15s,background .15s;
+  white-space:nowrap;
+}
+.nav-link:hover{color:var(--ink);background:var(--paper3)}
+.nav-link.active{color:var(--blue)}
+@media(max-width:980px){.nav-links{display:none}}
+.nav-search{
+  flex:1;max-width:380px;margin-left:auto;
+  position:relative;
+}
+.nav-search input{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:8px 16px 8px 38px;
+  font-size:14px;font-family:inherit;
+  background:var(--paper3);
+  outline:none;color:var(--ink);
+  transition:border-color .2s,background .2s;
+}
+.nav-search input::placeholder{color:var(--ink3)}
+.nav-search input:focus{border-color:var(--blue);background:var(--paper)}
+.nav-search-icon{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  color:var(--ink3);font-size:14px;pointer-events:none;
+}
+.chat-toggle{
+  margin-left:8px;
+  background:linear-gradient(135deg,var(--blue),#3a6fe0);
+  color:#fff;border:none;
+  border-radius:var(--r-sm);
+  padding:8px 16px;
+  font-size:13px;font-family:inherit;font-weight:500;
+  cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  transition:filter .2s;
+  flex-shrink:0;
+}
+.chat-toggle:hover{filter:brightness(1.12)}
+.chat-toggle .dot-live{
+  width:7px;height:7px;background:#4ade80;border-radius:50%;
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── LAYOUT ── */
+.page{
+  max-width:1280px;margin:0 auto;
+  padding:28px 20px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:24px;
+}
+@media(min-width:900px){
+  .page{grid-template-columns:1fr 360px;align-items:start}
+  .chat-col{position:sticky;top:78px}
+}
+section{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* ── HERO STRIP ── */
+.hero{
+  background:linear-gradient(160deg,var(--paper3),var(--paper2) 70%);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:34px 36px;
+  display:flex;align-items:center;gap:24px;
+  flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(79,140,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,140,255,.06) 1px,transparent 1px);
+  background-size:22px 22px;
+  mask-image:radial-gradient(ellipse 700px 300px at 85% 30%, black, transparent);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;top:-40%;right:-8%;
+  width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.18),transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  color:var(--cyan);text-transform:uppercase;
+  margin-bottom:10px;position:relative;
+}
+.hero-eyebrow::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 8px var(--cyan)}
+.hero-text{position:relative}
+.hero-text h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:28px;font-weight:700;
+  line-height:1.25;margin-bottom:8px;
+  color:#fff;
+}
+.hero-text h1 span{
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-text p{color:var(--ink2);font-size:14px;max-width:480px}
+.hero-stats{
+  margin-left:auto;
+  display:flex;gap:22px;flex-wrap:wrap;
+  position:relative;
+}
+.stat{text-align:center}
+.stat-n{font-family:var(--mono);font-size:24px;font-weight:500;color:var(--cyan)}
+.stat-l{font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.03em;text-transform:uppercase}
+
+/* ── FILTERS ── */
+.filters{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+}
+.filter-label{font-size:12px;color:var(--ink3);font-weight:500;margin-right:4px}
+.filt{
+  border:1px solid var(--line);
+  background:var(--paper3);
+  border-radius:20px;
+  padding:5px 14px;
+  font-size:13px;font-family:inherit;
+  color:var(--ink2);cursor:pointer;
+  transition:all .15s;
+}
+.filt:hover{border-color:var(--blue-mid);color:var(--ink)}
+.filt.on{background:var(--blue-light);border-color:var(--blue);color:var(--cyan);font-weight:500}
+
+/* ── COMPONENT CARDS ── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:14px;
+}
+.card{
+  background:var(--paper3);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  overflow:hidden;
+  transition:box-shadow .2s,border-color .2s,transform .2s;
+  cursor:pointer;
+  position:relative;
+  display:flex;flex-direction:column;
+}
+.card:hover{box-shadow:var(--shadow-md);border-color:var(--blue-mid);transform:translateY(-2px)}
+.card.highlight{border-color:var(--blue);box-shadow:var(--glow)}
+.card-media{
+  height:120px;width:100%;
+  background:var(--paper2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  border-bottom:1px solid var(--line);
+}
+.card-media img{width:100%;height:100%;object-fit:contain;padding:10px;filter:brightness(.95) contrast(1.05)}
+.card-media .ic-fallback{font-size:38px;filter:drop-shadow(0 0 14px rgba(79,140,255,.25))}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.card-cat{
+  font-size:10.5px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:5px;
+  font-family:var(--mono);
+}
+.card-name{font-weight:600;font-size:14px;margin-bottom:6px;line-height:1.3;color:var(--ink)}
+.card-desc{font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:12px;flex:1}
+.card-footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.spec-chip{
+  font-family:var(--mono);font-size:10.5px;
+  background:var(--paper4);color:var(--ink2);
+  padding:3px 8px;border-radius:5px;
+  border:1px solid var(--line);
+}
+.ask-chip{
+  position:absolute;top:10px;right:10px;
+  background:rgba(10,11,16,.85);
+  backdrop-filter:blur(4px);
+  border:1px solid var(--blue-mid);
+  border-radius:10px;
+  padding:3px 9px;font-size:11px;
+  color:var(--cyan);cursor:pointer;font-weight:500;
+  transition:background .15s,color .15s;
+  z-index:2;
+}
+.ask-chip:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* empty state */
+.empty{
+  grid-column:1/-1;
+  text-align:center;padding:48px 20px;
+  color:var(--ink3);
+}
+.empty-icon{font-size:40px;margin-bottom:12px}
+
+/* ── DETAIL MODAL ── */
+.detail-overlay{
+  display:none;position:fixed;inset:0;z-index:300;
+  background:rgba(5,6,10,.75);
+  backdrop-filter:blur(3px);
+  padding:20px;align-items:center;justify-content:center;
+  overflow-y:auto;
+}
+.detail-overlay.open{display:flex}
+.detail-card{
+  background:var(--paper3);border:1px solid var(--line2);border-radius:14px;
+  max-width:560px;width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:var(--shadow-md);
+}
+.detail-media{
+  height:200px;background:var(--paper2);
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--line);position:relative;
+}
+.detail-media img{width:100%;height:100%;object-fit:contain;padding:18px;filter:brightness(.95)}
+.detail-media .ic-fallback{font-size:64px;filter:drop-shadow(0 0 20px rgba(79,140,255,.25))}
+.detail-close{
+  position:absolute;top:12px;right:12px;
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(10,11,16,.85);border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:15px;color:var(--ink2);
+}
+.detail-close:hover{color:var(--ink)}
+.detail-body{padding:22px 24px 26px}
+.detail-cat{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px;font-family:var(--mono)}
+.detail-name{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;margin-bottom:10px;color:#fff}
+.detail-desc{font-size:13.5px;color:var(--ink2);line-height:1.65;margin-bottom:18px}
+.detail-section-label{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;margin-top:18px}
+.spec-table{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spec-row{
+  background:var(--paper2);border:1px solid var(--line);border-radius:7px;padding:8px 10px;
+}
+.spec-row .k{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.spec-row .v{font-family:var(--mono);font-size:12.5px;color:var(--ink);margin-top:2px}
+.uses-text{font-size:13px;color:var(--ink2);line-height:1.6;background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:8px;padding:12px 14px}
+.detail-ask{
+  margin-top:20px;width:100%;
+  background:linear-gradient(135deg,var(--blue),#3a6fe0);color:#fff;border:none;border-radius:var(--r-sm);
+  padding:11px;font-size:13.5px;font-weight:500;font-family:inherit;
+  cursor:pointer;transition:filter .2s;
+}
+.detail-ask:hover{filter:brightness(1.12)}
+
+/* ── CHAT PANEL ── */
+.chat-col{}
+.chat-panel{
+  background:var(--paper3);
+  border:1px solid var(--line2);
+  border-radius:var(--r);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow-md);
+}
+.chat-head{
+  background:linear-gradient(135deg,#161a28,#0e1019);
+  padding:16px 18px;
+  display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--line);
+}
+.chat-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+  box-shadow:0 0 14px rgba(79,140,255,.4);
+}
+.chat-head-text h3{color:#fff;font-size:14px;font-weight:600}
+.chat-head-text p{color:var(--ink3);font-size:12px;display:flex;align-items:center;gap:5px}
+.live-dot{width:6px;height:6px;background:#4ade80;border-radius:50%;display:inline-block;animation:blink 2s infinite}
+
+.mode-tabs{
+  display:flex;border-bottom:1px solid var(--line);
+  background:var(--paper2);
+}
+.mode-tab{
+  flex:1;text-align:center;padding:9px 6px;
+  font-size:12px;font-weight:500;color:var(--ink3);
+  cursor:pointer;border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.mode-tab:hover{color:var(--ink2)}
+.mode-tab.on{color:var(--cyan);border-bottom-color:var(--cyan)}
+
+.chips-row{
+  padding:10px 14px;
+  border-bottom:1px solid var(--line);
+  display:flex;gap:6px;flex-wrap:wrap;
+}
+.chip{
+  background:var(--paper2);border:1px solid var(--line);
+  border-radius:14px;padding:4px 12px;
+  font-size:12px;color:var(--ink2);cursor:pointer;
+  transition:all .15s;white-space:nowrap;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);background:var(--blue-light)}
+
+.msgs{
+  flex:1;overflow-y:auto;
+  padding:16px 14px;
+  display:flex;flex-direction:column;gap:10px;
+  min-height:300px;max-height:480px;
+}
+.msgs::-webkit-scrollbar{width:4px}
+.msgs::-webkit-scrollbar-thumb{background:var(--line2);border-radius:2px}
+
+.m{display:flex;gap:8px;align-items:flex-end}
+.m.u{flex-direction:row-reverse}
+.m-av{
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;flex-shrink:0;
+}
+.m.ai .m-av{background:var(--paper4);color:var(--cyan);font-size:13px;border:1px solid var(--line2)}
+.m.u .m-av{background:var(--paper4);color:var(--ink2);font-size:11px}
+.m-bub{
+  padding:10px 13px;border-radius:12px;
+  font-size:13px;line-height:1.55;max-width:86%;
+}
+.m.ai .m-bub{
+  background:var(--paper2);border:1px solid var(--line);
+  border-bottom-left-radius:3px;color:var(--ink);
+}
+.m.u .m-bub{
+  background:linear-gradient(135deg,var(--blue),#3a6fe0);color:#fff;
+  border-bottom-right-radius:3px;
+}
+
+/* typing */
+.typing{display:flex;gap:4px;align-items:center;padding:4px 2px}
+.td{width:6px;height:6px;background:var(--ink3);border-radius:50%;animation:td .9s infinite}
+.td:nth-child(2){animation-delay:.15s}
+.td:nth-child(3){animation-delay:.3s}
+@keyframes td{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* rec cards in chat */
+.rec{
+  display:flex;align-items:center;gap:10px;
+  background:var(--paper3);border:1px solid var(--line2);
+  border-radius:8px;padding:10px 12px;
+  margin-top:8px;cursor:pointer;
+  transition:border-color .2s;
+  text-decoration:none;
+}
+.rec:hover{border-color:var(--blue)}
+.rec-ic{font-size:20px;flex-shrink:0}
+.rec-nm{font-size:13px;font-weight:600;color:var(--ink)}
+.rec-pr{font-size:11.5px;color:var(--cyan);margin-top:1px}
+
+.chat-form{
+  padding:12px 14px;
+  border-top:1px solid var(--line);
+  display:flex;gap:8px;align-items:flex-end;
+}
+.chat-form textarea{
+  flex:1;
+  border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:9px 12px;
+  font-size:13px;font-family:inherit;
+  background:var(--paper2);color:var(--ink);
+  resize:none;min-height:40px;max-height:100px;
+  outline:none;line-height:1.4;
+  transition:border-color .2s;
+}
+.chat-form textarea::placeholder{color:var(--ink3)}
+.chat-form textarea:focus{border-color:var(--blue);background:var(--paper)}
+.send{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--blue),#3a6fe0);border:none;border-radius:var(--r-sm);
+  color:#fff;font-size:15px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:filter .2s;flex-shrink:0;
+}
+.send:hover{filter:brightness(1.12)}
+.send:disabled{background:var(--paper4);cursor:not-allowed}
+
+/* ── SPEC-GUIDE PANEL (assistant de choix guidé) ── */
+.guide-panel{padding:14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:480px;min-height:300px}
+.guide-intro{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.guide-field label{
+  display:block;font-size:11px;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:6px;
+}
+.guide-field textarea, .guide-field select{
+  width:100%;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--paper2);color:var(--ink);font-family:inherit;font-size:13px;
+  padding:9px 11px;outline:none;transition:border-color .2s;
+}
+.guide-field textarea{resize:vertical;min-height:60px;line-height:1.4}
+.guide-field textarea:focus, .guide-field select:focus{border-color:var(--blue)}
+.guide-tags{display:flex;flex-wrap:wrap;gap:6px}
+.guide-tag{
+  border:1px solid var(--line);background:var(--paper2);color:var(--ink2);
+  border-radius:14px;padding:5px 12px;font-size:12px;cursor:pointer;transition:all .15s;
+}
+.guide-tag:hover{border-color:var(--blue-mid);color:var(--ink)}
+.guide-tag.on{background:var(--blue-light);border-color:var(--blue);color:var(--cyan)}
+.guide-submit{
+  background:linear-gradient(135deg,var(--blue),var(--cyan));color:#06111c;border:none;
+  border-radius:var(--r-sm);padding:11px;font-size:13.5px;font-weight:600;font-family:inherit;
+  cursor:pointer;transition:filter .2s;
+}
+.guide-submit:hover{filter:brightness(1.08)}
+.guide-result{display:flex;flex-direction:column;gap:10px}
+.guide-result-head{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;font-family:var(--mono)}
+
+/* mobile chat toggle */
+.mobile-chat-btn{
+  display:none;
+  position:fixed;bottom:20px;right:20px;z-index:200;
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));border:none;color:#06111c;
+  font-size:22px;cursor:pointer;
+  box-shadow:0 4px 24px rgba(79,140,255,.5);
+  align-items:center;justify-content:center;
+}
+.chat-overlay{
+  display:none;position:fixed;inset:0;z-index:150;
+  background:rgba(0,0,0,.6);
+  padding:16px;align-items:flex-end;justify-content:center;
+}
+.chat-overlay.open{display:flex}
+.chat-overlay .chat-panel{width:100%;max-height:88vh;border-radius:16px}
+@media(max-width:899px){
+  .chat-col{display:none}
+  .mobile-chat-btn{display:flex}
+}
+
+/* toast */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(70px);
+  background:var(--paper4);color:var(--ink);border:1px solid var(--line2);
+  border-radius:8px;padding:10px 20px;
+  font-size:13px;z-index:999;
+  transition:transform .3s;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── SECTIONS (à propos / guides / FAQ / footer) ── */
+.section-wrap{margin-top:48px}
+.section-head{margin-bottom:20px}
+.section-eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:6px;display:block;
+}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff}
+.section-sub{font-size:13.5px;color:var(--ink2);margin-top:6px;max-width:600px}
+
+.guides-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.guide-card{
+  background:var(--paper3);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;cursor:pointer;transition:border-color .2s,transform .2s;
+}
+.guide-card:hover{border-color:var(--blue-mid);transform:translateY(-2px)}
+.guide-card-ic{font-size:26px;margin-bottom:10px}
+.guide-card h4{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.guide-card p{font-size:12.5px;color:var(--ink2);line-height:1.55}
+.guide-card .guide-card-tag{
+  display:inline-block;margin-top:10px;font-family:var(--mono);font-size:10.5px;
+  color:var(--cyan);background:var(--blue-light);border:1px solid var(--blue-mid);
+  padding:3px 9px;border-radius:5px;
+}
+
+.faq-list{display:flex;flex-direction:column;gap:10px;max-width:780px}
+.faq-item{background:var(--paper3);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.faq-q{
+  padding:14px 16px;font-size:13.5px;font-weight:600;color:var(--ink);
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.faq-q .chev{color:var(--ink3);transition:transform .2s;flex-shrink:0;font-size:12px}
+.faq-item.open .faq-q .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.faq-item.open .faq-a{max-height:240px}
+.faq-a-inner{padding:0 16px 16px;font-size:13px;color:var(--ink2);line-height:1.6}
+
+.about-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.about-grid{grid-template-columns:2fr 1fr}}
+.about-card{background:var(--paper3);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.about-card p{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-bottom:12px}
+.about-card p:last-child{margin-bottom:0}
+.stack-list{display:flex;flex-direction:column;gap:10px}
+.stack-item{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}
+.stack-item:last-child{border-bottom:none}
+.stack-item .k{color:var(--ink2)}
+.stack-item .v{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+footer{
+  margin-top:64px;border-top:1px solid var(--line);
+  background:var(--paper2);
+}
+.footer-inner{
+  max-width:1280px;margin:0 auto;padding:40px 20px 28px;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;
+}
+@media(max-width:760px){.footer-inner{grid-template-columns:1fr 1fr}}
+.footer-brand .logo{margin-bottom:10px}
+.footer-brand p{font-size:12.5px;color:var(--ink3);line-height:1.6;max-width:280px}
+.footer-col h5{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
+.footer-col a{display:block;font-size:13px;color:var(--ink2);text-decoration:none;margin-bottom:9px;transition:color .15s}
+.footer-col a:hover{color:var(--cyan)}
+.footer-bottom{
+  max-width:1280px;margin:0 auto;padding:18px 20px 28px;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-size:12px;color:var(--ink3);
+}
+.footer-social{display:flex;gap:10px}
+.footer-social a{
+  width:30px;height:30px;border-radius:50%;background:var(--paper3);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none;
+  transition:border-color .15s;
+}
+.footer-social a:hover{border-color:var(--blue-mid)}
+
+/* responsive tweaks */
+@media(max-width:600px){
+  .hero{padding:20px;gap:16px}
+  .hero-text h1{font-size:20px}
+  .hero-stats{gap:14px}
+  .stat-n{font-size:18px}
+  .grid{grid-template-columns:1fr 1fr}
+  .spec-table{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:24px}
+}
+@media(max-width:380px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <span class="logo-dot">⚡</span>
+      ElectroBase
+    </a>
+    <div class="nav-links">
+      <a class="nav-link active" href="#grid">Catalogue</a>
+      <a class="nav-link" href="#guides">Guides</a>
+      <a class="nav-link" href="#about">À propos</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </div>
+    <div class="nav-search">
+      <span class="nav-search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Rechercher une composante…" oninput="doSearch()">
+    </div>
+    <button class="chat-toggle" onclick="openMobileChat()">
+      <span class="dot-live"></span> Assistant
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- LEFT COLUMN -->
+  <div>
+    <!-- Hero -->
+    <div class="hero" style="margin-bottom:20px">
+      <div class="hero-text">
+        <span class="hero-eyebrow">Catalogue ouvert · mis à jour</span>
+        <h1>L'encyclopédie <span>des composants</span><br>électroniques</h1>
+        <p>Chaque composante avec sa fiche technique, ses specs et ses cas d'usage. Décris ton besoin à l'assistant ("une carte avec beaucoup de pins", "contrôler un moteur"...) ou utilise le guide de choix par caractéristiques.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-n">105</div><div class="stat-l">Composants</div></div>
+        <div class="stat"><div class="stat-n">8</div><div class="stat-l">Catégories</div></div>
+        <div class="stat"><div class="stat-n">AI</div><div class="stat-l">Guide</div></div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters" style="margin-bottom:16px">
+      <span class="filter-label">Filtrer :</span>
+      <button class="filt on" onclick="setCat(this,'all')">Tout</button>
+      <button class="filt" onclick="setCat(this,'micro')">Microcontrôleurs</button>
+      <button class="filt" onclick="setCat(this,'capteur')">Capteurs</button>
+      <button class="filt" onclick="setCat(this,'passif')">Passifs</button>
+      <button class="filt" onclick="setCat(this,'affichage')">Affichage</button>
+      <button class="filt" onclick="setCat(this,'comm')">Communication</button>
+      <button class="filt" onclick="setCat(this,'power')">Alimentation</button>
+      <button class="filt" onclick="setCat(this,'actionneur')">Actionneurs</button>
+      <button class="filt" onclick="setCat(this,'interface')">Interface</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- RIGHT: CHAT -->
+  <div class="chat-col">
+    <div class="chat-panel" id="chatPanelDesktop">
+      <div class="chat-head">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-head-text">
+          <h3>Assistant Composants</h3>
+          <p><span class="live-dot"></span> En ligne — prêt à t'aider</p>
+        </div>
+      </div>
+      <div class="mode-tabs">
+        <div class="mode-tab on" id="tabChatD" onclick="setMode('d','chat')">💬 Discussion libre</div>
+        <div class="mode-tab" id="tabGuideD" onclick="setMode('d','guide')">🧭 Guide de choix</div>
+      </div>
+
+      <!-- Mode discussion libre -->
+      <div id="modeChatD">
+        <div class="chips-row">
+          <div class="chip" onclick="quickSend('Je débute, par où commencer?','d')">Débutant</div>
+          <div class="chip" onclick="quickSend('Je veux une carte avec beaucoup de pins','d')">Beaucoup de pins</div>
+          <div class="chip" onclick="quickSend('Comment contrôler un moteur DC?','d')">Moteur DC</div>
+          <div class="chip" onclick="quickSend('Différence entre ESP32 et STM32?','d')">ESP32 vs STM32</div>
+        </div>
+        <div class="msgs" id="msgsD">
+          <div class="m ai">
+            <div class="m-av">🤖</div>
+            <div class="m-bub">Salut! 👋 Dis-moi ce que tu veux faire (ex: "une carte avec beaucoup de pins", "mesurer une distance"...) et je t'explique tes options du catalogue.<br><br>Tu peux aussi cliquer sur n'importe quelle pièce pour voir sa fiche complète, ou passer en mode <strong>Guide de choix</strong> pour décrire des caractéristiques précises.</div>
+          </div>
+        </div>
+        <div class="chat-form">
+          <textarea id="inputD" placeholder="Décris ton besoin…" rows="1"
+            onkeydown="handleKey(event,'d')" oninput="grow(this)"></textarea>
+          <button class="send" id="sendD" onclick="sendMsg('d')">➤</button>
+        </div>
+      </div>
+
+      <!-- Mode guide de choix par specs -->
+      <div id="modeGuideD" style="display:none">
+        <div class="guide-panel" id="guidePanelD">
+          <div class="guide-intro">Décris les caractéristiques que tu cherches — l'assistant compare le catalogue et te propose les meilleurs choix avec leurs compromis.</div>
+          <div class="guide-field">
+            <label>Catégorie (optionnel)</label>
+            <select id="guideCatD">
+              <option value="">Toutes catégories</option>
+              <option value="micro">Microcontrôleurs</option>
+              <option value="capteur">Capteurs</option>
+              <option value="passif">Passifs</option>
+              <option value="affichage">Affichage</option>
+              <option value="comm">Communication</option>
+              <option value="power">Alimentation</option>
+              <option value="actionneur">Actionneurs</option>
+              <option value="interface">Interface</option>
+            </select>
+          </div>
+          <div class="guide-field">
+            <label>Mots-clés / contraintes rapides</label>
+            <div class="guide-tags" id="guideTagsD">
+              <div class="guide-tag" data-v="WiFi/Bluetooth requis">WiFi/Bluetooth requis</div>
+              <div class="guide-tag" data-v="Basse consommation">Basse consommation</div>
+              <div class="guide-tag" data-v="Budget serré">Budget serré</div>
+              <div class="guide-tag" data-v="Beaucoup de GPIO">Beaucoup de GPIO</div>
+              <div class="guide-tag" data-v="Compact / petit format">Compact</div>
+              <div class="guide-tag" data-v="Pour débutant">Pour débutant</div>
+              <div class="guide-tag" data-v="Haute précision">Haute précision</div>
+              <div class="guide-tag" data-v="Robuste / extérieur">Robuste / extérieur</div>
+            </div>
+          </div>
+          <div class="guide-field">
+            <label>Décris ton besoin précisément</label>
+            <textarea id="guideNeedD" placeholder="Ex: je veux mesurer la température et l'humidité d'une serre, et envoyer les données en WiFi vers mon téléphone..."></textarea>
+          </div>
+          <button class="guide-submit" onclick="submitGuide('d')">Obtenir des recommandations</button>
+          <div id="guideResultD"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GUIDES -->
+<section class="section-wrap" id="guides">
+  <div class="section-head">
+    <span class="section-eyebrow">Pour bien démarrer</span>
+    <h2 class="section-title">Guides &amp; tutoriels</h2>
+    <p class="section-sub">Des points de départ pour comprendre les familles de composants avant de plonger dans le catalogue. Clique sur une carte pour lancer la discussion avec l'assistant sur ce sujet.</p>
+  </div>
+  <div class="guides-grid">
+    <div class="guide-card" onclick="askGuideTopic('Je débute complètement en électronique, quel kit de base me conseilles-tu pour commencer (carte, breadboard, composants essentiels)?')">
+      <div class="guide-card-ic">🧭</div>
+      <h4>Débuter en électronique</h4>
+      <p>Le kit minimal pour faire ses premiers montages : carte, breadboard, fils, résistances et LED.</p>
+      <span class="guide-card-tag">Niveau débutant</span>
+    </div>
+    <div class="guide-card" onclick="askGuideTopic('Quelle est la différence entre Arduino Uno, ESP32, Raspberry Pi Pico et STM32 Blue Pill? Quand choisir lequel?')">
+      <div class="guide-card-ic">🔀</div>
+      <h4>Choisir son microcontrôleur</h4>
+      <p>Arduino, ESP32, STM32, Pico... comprendre les différences pour choisir la bonne carte.</p>
+      <span class="guide-card-tag">Comparatif</span>
+    </div>
+    <div class="guide-card" onclick="askGuideTopic('Comment alimenter correctement un projet électronique sur batterie? Quels modules utiliser pour la charge et la régulation de tension?')">
+      <div class="guide-card-ic">🔋</div>
+      <h4>Alimenter son projet</h4>
+      <p>Batteries, régulateurs, convertisseurs : comment alimenter un montage proprement et en sécurité.</p>
+      <span class="guide-card-tag">Alimentation</span>
+    </div>
+    <div class="guide-card" onclick="askGuideTopic('Je veux ajouter du WiFi ou du Bluetooth à mon projet, quelles sont mes options et leurs différences?')">
+      <div class="guide-card-ic">📶</div>
+      <h4>Rendre son projet connecté</h4>
+      <p>WiFi, Bluetooth, LoRa, GSM : quel module choisir selon la portée et la consommation visées.</p>
+      <span class="guide-card-tag">IoT</span>
+    </div>
+    <div class="guide-card" onclick="askGuideTopic('Comment piloter un moteur DC, un servomoteur et un moteur pas-à-pas depuis un microcontrôleur? Quels drivers utiliser?')">
+      <div class="guide-card-ic">⚙️</div>
+      <h4>Piloter des moteurs</h4>
+      <p>DC, servo, pas-à-pas : les bons drivers et la bonne logique de commande pour chaque type.</p>
+      <span class="guide-card-tag">Actionneurs</span>
+    </div>
+    <div class="guide-card" onclick="askGuideTopic('Quels capteurs choisir pour construire une station météo connectée DIY (température, humidité, pression, pluie)?')">
+      <div class="guide-card-ic">🌦️</div>
+      <h4>Construire une station météo</h4>
+      <p>Les capteurs clés pour un projet météo complet : température, humidité, pression, pluie, UV.</p>
+      <span class="guide-card-tag">Projet guidé</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-wrap" id="about">
+  <div class="section-head">
+    <span class="section-eyebrow">Le projet</span>
+    <h2 class="section-title">À propos d'ElectroBase</h2>
+    <p class="section-sub">Une encyclopédie de référence pour s'y retrouver dans l'univers des composants électroniques.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <p>ElectroBase est né d'un constat simple : les makers et étudiants perdent un temps précieux à comparer des datasheets éparpillées sur le web pour choisir le bon composant. Ici, chaque pièce du catalogue est documentée de façon uniforme — caractéristiques techniques, cas d'usage concrets, et comparaison directe avec les alternatives proches.</p>
+      <p>Le site n'est pas une boutique : aucun lien d'achat, aucune marque sponsorisée. L'objectif est purement pédagogique — comprendre <em>pourquoi</em> choisir un composant plutôt qu'un autre selon le projet visé, le budget et le niveau d'expérience.</p>
+      <p>L'assistant intégré complète le catalogue : il connaît l'intégralité des 105 fiches et peut comparer plusieurs options en tenant compte de critères que tu donnes (consommation, prix, encombrement, niveau de difficulté...).</p>
+    </div>
+    <div class="about-card">
+      <div class="stack-list">
+        <div class="stack-item"><span class="k">Composants référencés</span><span class="v">105</span></div>
+        <div class="stack-item"><span class="k">Catégories</span><span class="v">8</span></div>
+        <div class="stack-item"><span class="k">Fiches avec specs</span><span class="v">100%</span></div>
+        <div class="stack-item"><span class="k">Assistant IA</span><span class="v">Intégré</span></div>
+        <div class="stack-item"><span class="k">Mise à jour</span><span class="v">Continue</span></div>
+        <div class="stack-item"><span class="k">Langue</span><span class="v">FR / Darija</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-wrap" id="faq">
+  <div class="section-head">
+    <span class="section-eyebrow">Questions fréquentes</span>
+    <h2 class="section-title">FAQ</h2>
+    <p class="section-sub">Les réponses aux questions les plus courantes sur le catalogue et l'assistant.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>ElectroBase vend-il des composants ?</span><span class="chev">▾</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Non. ElectroBase est une encyclopédie purement informative — il n'y a aucune boutique ni lien d'achat intégré. Le but est de t'aider à comprendre quel composant correspond à ton besoin avant de l'acheter où tu veux.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Comment fonctionne l'assistant IA ?</span><span class="chev">▾</span></div>
+      <div class="faq-a"><div class="faq-a-inner">L'assistant a accès à l'intégralité du catalogue (nom, specs, usages) et répond en langage naturel à tes questions. Tu peux discuter librement ou utiliser le <strong>Guide de choix</strong> pour décrire des contraintes précises (budget, consommation, format...) et recevoir une comparaison structurée des meilleures options.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Les fiches techniques sont-elles fiables à 100% ?</span><span class="chev">▾</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Les valeurs indiquées sont des ordres de grandeur typiques pour chaque référence générique. Pour un projet critique (sécurité, production), vérifie toujours la datasheet exacte du fabricant et du lot que tu achètes, car les specs peuvent varier légèrement selon le fournisseur.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Puis-je suggérer l'ajout d'un composant ?</span><span class="chev">▾</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Oui, via la page Contact. Le catalogue est mis à jour régulièrement pour couvrir davantage de familles de composants (capteurs spécialisés, modules de communication, outils...).</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>L'assistant comprend-il la darija tunisienne ?</span><span class="chev">▾</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Oui — si tu écris en darija ou en arabizi, l'assistant te répond dans la même langue tout en gardant les noms techniques précis.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-wrap" id="contact" style="margin-bottom:56px">
+  <div class="section-head">
+    <span class="section-eyebrow">Une question, une suggestion ?</span>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-sub">Pour signaler une erreur de fiche, suggérer un composant à ajouter, ou toute autre question.</p>
+  </div>
+  <div class="about-card" style="max-width:600px">
+    <div class="guide-field" style="margin-bottom:14px">
+      <label>Ton message</label>
+      <textarea id="contactMsg" placeholder="Décris ta suggestion ou ta question…" style="min-height:90px"></textarea>
+    </div>
+    <button class="guide-submit" onclick="sendContact()">Envoyer le message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="#"><span class="logo-dot">⚡</span>ElectroBase</a>
+      <p>L'encyclopédie de référence des composants électroniques pour makers, étudiants et curieux. 105 fiches, 8 catégories, un assistant IA pour t'orienter.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Catalogue</h5>
+      <a href="#grid" onclick="setCat(document.querySelector('.filt'),'micro')">Microcontrôleurs</a>
+      <a href="#grid" onclick="setCat(document.querySelector('.filt'),'capteur')">Capteurs</a>
+      <a href="#grid" onclick="setCat(document.querySelector('.filt'),'actionneur')">Actionneurs</a>
+      <a href="#grid" onclick="setCat(document.querySelector('.filt'),'comm')">Communication</a>
+    </div>
+    <div class="footer-col">
+      <h5>Ressources</h5>
+      <a href="#guides">Guides</a>
+      <a href="#about">À propos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Communauté</h5>
+      <a href="#" onclick="event.preventDefault();showToast('Lien à venir')">GitHub</a>
+      <a href="#" onclick="event.preventDefault();showToast('Lien à venir')">Discord</a>
+      <a href="#" onclick="event.preventDefault();showToast('Lien à venir')">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ElectroBase — Projet éducatif, sans visée commerciale.</span>
+    <div class="footer-social">
+      <a href="#" onclick="event.preventDefault();showToast('Lien à venir')" title="GitHub">🐙</a>
+      <a href="#" onclick="event.preventDefault();showToast('Lien à venir')" title="Discord">💬</a>
+      <a href="#" onclick="event.preventDefault();showToast('Lien à venir')" title="Email">✉️</a>
+    </div>
+  </div>
+</footer>
+
+
+
+<!-- DETAIL MODAL -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetail(event)">
+  <div class="detail-card" onclick="event.stopPropagation()" id="detailCard"></div>
+</div>
+
+<!-- MOBILE CHAT BUTTON -->
+<button class="mobile-chat-btn" onclick="openMobileChat()">💬</button>
+
+<!-- MOBILE CHAT OVERLAY -->
+<div class="chat-overlay" id="chatOverlay" onclick="closeMobileChat(event)">
+  <div class="chat-panel" onclick="event.stopPropagation()">
+    <div class="chat-head" style="display:flex;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-head-text">
+          <h3>Assistant Composants</h3>
+          <p><span class="live-dot"></span> En ligne</p>
+        </div>
+      </div>
+      <button onclick="closeMobileChat()" style="background:none;border:none;color:rgba(255,255,255,.6);font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <div class="mode-tabs">
+      <div class="mode-tab on" id="tabChatM" onclick="setMode('m','chat')">💬 Discussion</div>
+      <div class="mode-tab" id="tabGuideM" onclick="setMode('m','guide')">🧭 Guide de choix</div>
+    </div>
+
+    <div id="modeChatM">
+      <div class="chips-row">
+        <div class="chip" onclick="quickSend('Je débute, par où commencer?','m')">Débutant</div>
+        <div class="chip" onclick="quickSend('Je veux une carte avec beaucoup de pins','m')">Beaucoup de pins</div>
+        <div class="chip" onclick="quickSend('Comment contrôler un moteur?','m')">Moteur</div>
+      </div>
+      <div class="msgs" id="msgsM">
+        <div class="m ai">
+          <div class="m-av">🤖</div>
+          <div class="m-bub">Salut! Dis-moi ce que tu veux faire, je t'aide à comprendre tes options.</div>
+        </div>
+      </div>
+      <div class="chat-form">
+        <textarea id="inputM" placeholder="Ton besoin…" rows="1"
+          onkeydown="handleKey(event,'m')" oninput="grow(this)"></textarea>
+        <button class="send" id="sendM" onclick="sendMsg('m')">➤</button>
+      </div>
+    </div>
+
+    <div id="modeGuideM" style="display:none">
+      <div class="guide-panel" id="guidePanelM">
+        <div class="guide-intro">Décris les caractéristiques que tu cherches — l'assistant compare le catalogue et te propose les meilleurs choix.</div>
+        <div class="guide-field">
+          <label>Catégorie (optionnel)</label>
+          <select id="guideCatM">
+            <option value="">Toutes catégories</option>
+            <option value="micro">Microcontrôleurs</option>
+            <option value="capteur">Capteurs</option>
+            <option value="passif">Passifs</option>
+            <option value="affichage">Affichage</option>
+            <option value="comm">Communication</option>
+            <option value="power">Alimentation</option>
+            <option value="actionneur">Actionneurs</option>
+            <option value="interface">Interface</option>
+          </select>
+        </div>
+        <div class="guide-field">
+          <label>Mots-clés / contraintes rapides</label>
+          <div class="guide-tags" id="guideTagsM">
+            <div class="guide-tag" data-v="WiFi/Bluetooth requis">WiFi/Bluetooth requis</div>
+            <div class="guide-tag" data-v="Basse consommation">Basse consommation</div>
+            <div class="guide-tag" data-v="Budget serré">Budget serré</div>
+            <div class="guide-tag" data-v="Beaucoup de GPIO">Beaucoup de GPIO</div>
+            <div class="guide-tag" data-v="Compact / petit format">Compact</div>
+            <div class="guide-tag" data-v="Pour débutant">Pour débutant</div>
+            <div class="guide-tag" data-v="Haute précision">Haute précision</div>
+            <div class="guide-tag" data-v="Robuste / extérieur">Robuste / extérieur</div>
+          </div>
+        </div>
+        <div class="guide-field">
+          <label>Décris ton besoin précisément</label>
+          <textarea id="guideNeedM" placeholder="Ex: je veux mesurer la température et l'humidité d'une serre, et envoyer les données en WiFi..."></textarea>
+        </div>
+        <button class="guide-submit" onclick="submitGuide('m')">Obtenir des recommandations</button>
+        <div id="guideResultM"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Commons "Special:FilePath" always redirects to the current original file for a given
+// filename, so it's a stable hotlink target. Not every filename below is guaranteed to
+// exist — the card/detail rendering falls back to an icon tile via onerror if a photo 404s.
+const CW='https://commons.wikimedia.org/wiki/Special:FilePath/';
+
+const PARTS=[
+  {id:1,name:'Arduino Uno R3',cat:'micro',icon:'🔷',img:CW+'Arduino_Uno_R3.JPG',
+    desc:'La carte de référence pour débuter. Microcontrôleur ATmega328P, simple à programmer, communauté énorme et des milliers de tutoriels disponibles.',
+    specs:[['MCU','ATmega328P'],['Horloge','16 MHz'],['GPIO','14 (6 PWM)'],['Entrées analog.','6'],['Mémoire flash','32 KB'],['Tension','5V']],
+    uses:'Premiers montages, robotique simple, projets pédagogiques, prototypage rapide avec shields.'},
+  {id:2,name:'Arduino Mega 2560',cat:'micro',icon:'🟦',img:null,
+    desc:'La version "beaucoup de pins" de la famille Arduino. Même simplicité que l\'Uno mais avec largement plus d\'entrées/sorties pour les projets complexes.',
+    specs:[['MCU','ATmega2560'],['Horloge','16 MHz'],['GPIO','54 (15 PWM)'],['Entrées analog.','16'],['Mémoire flash','256 KB'],['UART','4 ports']],
+    uses:'Projets avec beaucoup de capteurs/actionneurs en même temps: imprimantes 3D, robots multi-capteurs, panneaux de contrôle.'},
+  {id:3,name:'Arduino Nano',cat:'micro',icon:'🔹',img:CW+'Arduino_Nano_V3_1530635.JPG',
+    desc:'Version compacte du Uno, même microcontrôleur, format breadboard-friendly. Idéale quand l\'espace est limité.',
+    specs:[['MCU','ATmega328P'],['Horloge','16 MHz'],['GPIO','14 (6 PWM)'],['Format','45×18mm'],['Tension','5V']],
+    uses:'Projets compacts, wearables, montages directement sur breadboard sans câbles.'},
+  {id:4,name:'ESP32 Dev Board',cat:'micro',icon:'🌐',img:CW+'ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg',
+    desc:'Microcontrôleur avec WiFi + Bluetooth intégrés, double cœur 240MHz. Le meilleur choix pour tout projet connecté.',
+    specs:[['CPU','Dual-core 240MHz'],['GPIO','~34'],['WiFi','802.11 b/g/n'],['Bluetooth','Classic + BLE'],['ADC','12-bit']],
+    uses:'IoT, serveurs web embarqués, domotique, projets nécessitant WiFi/Bluetooth.'},
+  {id:5,name:'ESP8266 NodeMCU',cat:'micro',icon:'📡',img:null,
+    desc:'Module WiFi économique et simple. Moins puissant que l\'ESP32 mais largement suffisant pour des projets connectés basiques.',
+    specs:[['CPU','80/160MHz'],['GPIO','~11'],['WiFi','802.11 b/g/n'],['Bluetooth','Non'],['Prix','économique']],
+    uses:'Capteurs WiFi simples, prises connectées DIY, projets IoT à petit budget.'},
+  {id:6,name:'Raspberry Pi Pico',cat:'micro',icon:'🔴',img:null,
+    desc:'Microcontrôleur RP2040 double cœur conçu par la fondation Raspberry Pi. Programmable en MicroPython ou C++.',
+    specs:[['MCU','RP2040 dual-core'],['Horloge','133 MHz'],['GPIO','26'],['Flash','2 MB'],['Tension','3.3V']],
+    uses:'Projets MicroPython, contrôle de précision (PIO), interfaçage multi-protocole.'},
+  {id:7,name:'STM32 Blue Pill',cat:'micro',icon:'💙',img:null,
+    desc:'Carte ARM Cortex-M3 très performante pour son prix. Plus technique à prendre en main qu\'un Arduino mais beaucoup plus puissante.',
+    specs:[['MCU','STM32F103C8T6'],['Horloge','72 MHz'],['GPIO','~37'],['RAM','20 KB'],['Flash','64 KB']],
+    uses:'Projets temps réel, traitement de signal, applications nécessitant plus de puissance qu\'un Arduino classique.'},
+  {id:8,name:'Capteur DHT22',cat:'capteur',icon:'🌡️',img:null,
+    desc:'Mesure la température et l\'humidité avec une bonne précision. Une seule broche de données (1-Wire).',
+    specs:[['Température','±0.5°C'],['Humidité','±2%'],['Interface','1-Wire'],['Tension','3.3–5V'],['Fréq. lecture','~0.5Hz']],
+    uses:'Stations météo, serres connectées, contrôle de climatisation/ventilation.'},
+  {id:9,name:'Capteur HC-SR04',cat:'capteur',icon:'📏',img:CW+'HC_SR04_Ultrasonic_sensor_1480322_3_4_HDR_Enhancer.jpg',
+    desc:'Capteur de distance à ultrasons, fiable et très répandu dans les projets de robotique.',
+    specs:[['Portée','2cm – 4m'],['Précision','~3mm'],['Interface','Trig/Echo'],['Tension','5V']],
+    uses:'Robots évitant les obstacles, mesure de niveau, parking assisté DIY.'},
+  {id:10,name:'MPU-6050',cat:'capteur',icon:'🎯',img:null,
+    desc:'Accéléromètre + gyroscope 6 axes en un seul module, communication I2C.',
+    specs:[['Axes','6 (3+3)'],['Interface','I2C'],['Tension','3.3–5V'],['Sortie','16-bit ADC']],
+    uses:'Stabilisation de drones/robots, détection de mouvement, manettes de jeu DIY.'},
+  {id:11,name:'Capteur IR TCRT5000',cat:'capteur',icon:'👁️',img:null,
+    desc:'Capteur infrarouge réfléchissant, détecte une ligne ou un obstacle proche.',
+    specs:[['Portée','0–15mm'],['Sortie','Digitale/Analog.'],['Tension','5V']],
+    uses:'Robots suiveurs de ligne, compteurs d\'objets, détection de présence courte portée.'},
+  {id:12,name:'Résistances (kit 600 pcs)',cat:'passif',icon:'〰️',img:null,
+    desc:'Kit de résistances couvrant les valeurs les plus utilisées, indispensable dans tout tiroir de composants.',
+    specs:[['Plage','10Ω – 1MΩ'],['Valeurs','30'],['Tolérance','1%'],['Puissance','1/4W']],
+    uses:'Limitation de courant pour LED, diviseurs de tension, pull-up/pull-down.'},
+  {id:13,name:'Condensateurs céramique',cat:'passif',icon:'🔋',img:null,
+    desc:'Kit de condensateurs céramique pour le filtrage et le découplage d\'alimentation.',
+    specs:[['Plage','1pF – 100nF'],['Valeurs','25'],['Type','Céramique']],
+    uses:'Découplage d\'alimentation, filtrage de bruit, oscillateurs à quartz.'},
+  {id:14,name:'LED RGB 5mm (10 pcs)',cat:'passif',icon:'💡',img:null,
+    desc:'LED 3-en-1 (rouge/vert/bleu) à anode commune, nécessite une résistance par couleur.',
+    specs:[['Type','Anode commune'],['Couleurs','R/V/B'],['Résistances','3 requises']],
+    uses:'Indicateurs lumineux colorés, éclairage d\'ambiance, signalétique de statut.'},
+  {id:15,name:'Transistor 2N2222 (20 pcs)',cat:'passif',icon:'⚡',img:null,
+    desc:'Transistor NPN polyvalent, parfait pour la commutation de petites charges.',
+    specs:[['Type','NPN'],['Courant max','600mA'],['Boîtier','TO-92']],
+    uses:'Commande de relais/moteurs depuis un GPIO, amplification de signal, circuits de commutation.'},
+  {id:16,name:'Écran OLED 0.96" I2C',cat:'affichage',icon:'🖥️',img:null,
+    desc:'Petit écran net et contrasté, pilote SSD1306, ne consomme que 2 fils (I2C).',
+    specs:[['Résolution','128×64px'],['Driver','SSD1306'],['Interface','I2C'],['Tension','3.3–5V']],
+    uses:'Affichage de menus, valeurs de capteurs en direct, mini interfaces utilisateur.'},
+  {id:17,name:'LCD 16×2 + module I2C',cat:'affichage',icon:'📟',img:null,
+    desc:'Écran texte classique, l\'adaptateur I2C économise des broches par rapport au câblage direct.',
+    specs:[['Format','16 caractères × 2'],['Interface','I2C (2 fils)'],['Tension','5V']],
+    uses:'Affichage de texte simple: horloges, thermomètres, menus de configuration.'},
+  {id:18,name:'TFT 2.4" SPI couleur',cat:'affichage',icon:'🎨',img:null,
+    desc:'Écran couleur tactile résistif, driver ILI9341, bibliothèques bien documentées.',
+    specs:[['Résolution','240×320px'],['Driver','ILI9341'],['Interface','SPI'],['Tactile','Résistif']],
+    uses:'Interfaces graphiques riches, jeux simples, tableaux de bord visuels.'},
+  {id:19,name:'Module Bluetooth HC-05',cat:'comm',icon:'🔵',img:null,
+    desc:'Module Bluetooth série classique, configurable en maître ou esclave.',
+    specs:[['Bluetooth','2.0'],['Mode','Maître/Esclave'],['Portée','~10m'],['Interface','UART']],
+    uses:'Contrôle d\'un robot depuis un téléphone, transfert de données sans fil courte portée.'},
+  {id:20,name:'Module LoRa SX1278',cat:'comm',icon:'📶',img:null,
+    desc:'Communication longue portée et très basse consommation, idéal pour l\'IoT rural ou étendu.',
+    specs:[['Fréquence','433MHz'],['Portée','jusqu\'à 3km'],['Conso.','très faible'],['Interface','SPI']],
+    uses:'Capteurs agricoles dispersés, suivi d\'objets longue distance, réseaux LoRaWAN.'},
+  {id:21,name:'Buck converter LM2596',cat:'power',icon:'🔌',img:null,
+    desc:'Convertisseur DC-DC abaisseur réglable, efficace pour alimenter un projet depuis une tension plus élevée.',
+    specs:[['Entrée','1.25–35V'],['Courant max','3A'],['Efficacité','~92%'],['Réglable','Oui']],
+    uses:'Alimenter un Arduino/ESP32 depuis une batterie 12V, adapter une tension solaire.'},
+  {id:22,name:'Chargeur TP4056 Li-Ion',cat:'power',icon:'🔋',img:null,
+    desc:'Petit module pour charger en sécurité une batterie Li-Ion/LiPo, protections intégrées.',
+    specs:[['Courant charge','1A'],['Protection','Surcharge + court-circuit'],['Connecteur','Micro-USB/USB-C']],
+    uses:'Projets portables sur batterie, stations météo autonomes, robots mobiles.'},
+  {id:23,name:'Driver moteur L298N',cat:'actionneur',icon:'⚙️',img:null,
+    desc:'Pont en H double, permet de piloter deux moteurs DC (ou un stepper) en vitesse et en sens depuis un microcontrôleur.',
+    specs:[['Canaux','2'],['Courant/canal','2A'],['Tension moteur','5–46V'],['Type','Double pont H']],
+    uses:'Robots roulants, châssis 4 roues motrices, petits convoyeurs.'},
+  {id:24,name:'Breadboard 830 points',cat:'passif',icon:'🟫',img:CW+'Breadboard.JPG',
+    desc:'Plaque d\'essai sans soudure. La base de tout montage: tu y plantes tes composants et tu les relies avec des fils.',
+    specs:[['Points','830'],['Rails','4 (alim. +/-)'],['Soudure','Aucune']],
+    uses:'Prototypage rapide, tester un montage avant de souder, apprentissage.'},
+  {id:25,name:'Kit fils de câblage (M-M/M-F/F-F)',cat:'passif',icon:'🔗',img:null,
+    desc:'Fils Dupont pré-sertis pour relier breadboard, Arduino et modules sans soudure.',
+    specs:[['Types','M-M, M-F, F-F'],['Longueur','~20cm'],['Quantité typique','120 pcs']],
+    uses:'Câblage de tous les montages sur breadboard, connexion de modules.'},
+  {id:26,name:'Potentiomètre rotatif 10kΩ',cat:'interface',icon:'🎚️',img:CW+'Potentiometer_in_breadboard.JPG',
+    desc:'Résistance variable à molette, lue par une entrée analogique pour régler une valeur en direct.',
+    specs:[['Valeur','10kΩ'],['Type','Rotatif linéaire'],['Sortie','Analogique']],
+    uses:'Réglage de volume/luminosité/vitesse, contrôle manuel d\'un servo ou d\'une valeur.'},
+  {id:27,name:'Bouton poussoir',cat:'interface',icon:'🔘',img:null,
+    desc:'Interrupteur momentané 4 pattes, le composant d\'entrée le plus basique pour déclencher une action.',
+    specs:[['Type','Momentané NO'],['Pattes','4'],['Tension','3.3–5V']],
+    uses:'Démarrer/arrêter un programme, navigation de menu, reset manuel.'},
+  {id:28,name:'Servomoteur SG90',cat:'actionneur',icon:'🦾',img:null,
+    desc:'Petit servomoteur à position contrôlée par PWM, tourne sur environ 180°.',
+    specs:[['Angle','~180°'],['Couple','~1.8 kg·cm'],['Contrôle','PWM (1 fil)'],['Tension','4.8–6V']],
+    uses:'Bras robotisés, mécanismes de verrouillage, panneaux orientables, maquettes animées.'},
+  {id:29,name:'Moteur pas-à-pas 28BYJ-48 + ULN2003',cat:'actionneur',icon:'🌀',img:null,
+    desc:'Moteur pas-à-pas avec sa carte driver ULN2003, permet un positionnement précis pas par pas.',
+    specs:[['Pas','~4096/tour (réducteur)'],['Driver inclus','ULN2003'],['Tension','5V']],
+    uses:'Mécanismes de précision, caméras motorisées, petits axes CNC, horloges.'},
+  {id:30,name:'Module relais 1 canal',cat:'actionneur',icon:'🔁',img:null,
+    desc:'Permet à un microcontrôleur de commuter une charge en haute tension/courant (secteur inclus) en toute sécurité.',
+    specs:[['Charge max','10A @ 250V AC'],['Commande','3.3–5V'],['Isolation','Opto-coupleur']],
+    uses:'Allumer/éteindre une lampe ou un appareil secteur, domotique, irrigation automatique.'},
+  {id:31,name:'Buzzer piézo actif',cat:'actionneur',icon:'🔊',img:null,
+    desc:'Émetteur sonore simple, une seule broche de commande suffit pour produire un bip.',
+    specs:[['Type','Actif (oscillateur intégré)'],['Tension','3.3–5V'],['Contrôle','1 broche digitale']],
+    uses:'Alarmes, notifications sonores, confirmation d\'action, jeux simples.'},
+  {id:32,name:'Module RFID RC522',cat:'comm',icon:'🪪',img:null,
+    desc:'Lecteur/écrivain RFID 13.56MHz, livré avec une carte et un porte-clés à puce.',
+    specs:[['Fréquence','13.56MHz'],['Portée','~3cm'],['Interface','SPI']],
+    uses:'Contrôle d\'accès, badgeuse DIY, systèmes anti-vol, identification d\'objets.'},
+  {id:33,name:'Module GPS NEO-6M',cat:'comm',icon:'🛰️',img:null,
+    desc:'Récepteur GPS autonome, donne position, altitude et heure précise via satellites.',
+    specs:[['Précision','~2.5m'],['Interface','UART'],['Antenne','Céramique incluse']],
+    uses:'Traceurs GPS, drones, data loggers de trajet, horloges synchronisées GPS.'},
+  {id:34,name:'Module NRF24L01',cat:'comm',icon:'📻',img:null,
+    desc:'Émetteur/récepteur radio 2.4GHz très économique pour faire communiquer deux microcontrôleurs sans fil.',
+    specs:[['Fréquence','2.4GHz'],['Portée','~100m (vue directe)'],['Interface','SPI']],
+    uses:'Télécommandes DIY, capteurs sans fil maison-à-maison, drones/robots radiocommandés.'},
+  {id:35,name:'Capteur d\'humidité du sol',cat:'capteur',icon:'🌱',img:null,
+    desc:'Deux électrodes mesurent la résistance du sol pour estimer son humidité.',
+    specs:[['Sortie','Analog. + digitale'],['Tension','3.3–5V']],
+    uses:'Arrosage automatique de plantes, jardinage connecté, serres.'},
+  {id:36,name:'Capteur de gaz MQ-2',cat:'capteur',icon:'💨',img:null,
+    desc:'Détecte fumée, gaz combustibles (GPL, méthane, propane) avec une sortie analogique proportionnelle.',
+    specs:[['Détecte','Fumée, GPL, méthane'],['Sortie','Analogique'],['Préchauffage','~20s']],
+    uses:'Détecteurs de fumée/gaz DIY, alarmes de sécurité, qualité de l\'air.'},
+  {id:37,name:'Clavier matriciel 4×4',cat:'interface',icon:'🔢',img:null,
+    desc:'16 touches organisées en matrice 4×4, lecture par balayage de lignes/colonnes.',
+    specs:[['Touches','16'],['Connexion','8 fils (matrice)']],
+    uses:'Codes d\'accès, claviers de configuration, interfaces de saisie numérique.'},
+  {id:38,name:'Joystick module (2 axes + bouton)',cat:'interface',icon:'🕹️',img:null,
+    desc:'Potentiomètre double axe (X/Y) avec bouton poussoir intégré, comme une manette de jeu.',
+    specs:[['Axes','X, Y (analog.)'],['Bouton','Intégré'],['Tension','5V']],
+    uses:'Contrôle de robots, manettes de jeu DIY, menus de navigation.'},
+  {id:39,name:'Teensy 4.0',cat:'micro',icon:'🟪',img:null,
+    desc:'Carte ultra-compacte mais extrêmement puissante, idéale pour le traitement audio/signal en temps réel.',
+    specs:[['MCU','ARM Cortex-M7'],['Horloge','600 MHz'],['GPIO','40'],['RAM','1MB'],['Format','36×18mm']],
+    uses:'Synthétiseurs DIY, traitement audio temps réel, projets nécessitant beaucoup de calcul.'},
+  {id:40,name:'Arduino Leonardo',cat:'micro',icon:'🔶',img:null,
+    desc:'Comme l\'Uno mais avec USB natif (peut se faire passer pour un clavier/souris côté PC).',
+    specs:[['MCU','ATmega32u4'],['Horloge','16 MHz'],['GPIO','20 (7 PWM)'],['USB','Natif HID']],
+    uses:'Périphériques USB DIY, manettes de jeu personnalisées, automatisation clavier/souris.'},
+  {id:41,name:'ESP32-CAM',cat:'micro',icon:'📷',img:null,
+    desc:'ESP32 avec caméra OV2640 intégrée, parfait pour la vision embarquée connectée à petit prix.',
+    specs:[['Caméra','OV2640 2MP'],['WiFi','Oui'],['GPIO','~9 (limité)'],['Carte SD','Slot intégré']],
+    uses:'Caméras de surveillance DIY, reconnaissance d\'image simple, sonnettes connectées.'},
+  {id:42,name:'Pi Pico W',cat:'micro',icon:'📶',img:null,
+    desc:'Version WiFi du Raspberry Pi Pico, garde la puissance du RP2040 avec connectivité sans fil.',
+    specs:[['MCU','RP2040 dual-core'],['WiFi','802.11n'],['GPIO','26'],['Tension','3.3V']],
+    uses:'IoT MicroPython, capteurs connectés à bas coût, projets éducatifs réseau.'},
+  {id:43,name:'Arduino Pro Mini',cat:'micro',icon:'🟫',img:null,
+    desc:'Version minimaliste sans port USB intégré (besoin d\'un adaptateur FTDI), très compacte et basse consommation.',
+    specs:[['MCU','ATmega328P'],['Tension','3.3V ou 5V'],['Format','33×18mm'],['Conso.','très faible']],
+    uses:'Projets sur pile bouton, wearables, capteurs miniatures intégrés dans un boîtier.'},
+  {id:44,name:'STM32 Nucleo-F401RE',cat:'micro',icon:'⬛',img:null,
+    desc:'Carte de développement officielle ST avec debugger ST-Link intégré, écosystème HAL complet.',
+    specs:[['MCU','STM32F401RE'],['Horloge','84 MHz'],['GPIO','~50'],['Debugger','ST-Link V2 intégré']],
+    uses:'Développement professionnel STM32, apprentissage du HAL/CubeMX, projets temps réel.'},
+  {id:45,name:'Capteur de pression BMP280',cat:'capteur',icon:'🌪️',img:null,
+    desc:'Mesure pression atmosphérique et température, permet de calculer une altitude approximative.',
+    specs:[['Pression','300–1100 hPa'],['Interface','I2C/SPI'],['Précision','±1 hPa']],
+    uses:'Stations météo, altimètres DIY, drones (maintien d\'altitude).'},
+  {id:46,name:'Capteur de luminosité LDR',cat:'capteur',icon:'☀️',img:null,
+    desc:'Photorésistance simple dont la résistance varie avec la lumière ambiante, lue via un diviseur de tension.',
+    specs:[['Type','Photorésistance'],['Sortie','Analogique'],['Tension','3.3–5V']],
+    uses:'Éclairage automatique, réveils simulant l\'aube, mesure de luminosité ambiante.'},
+  {id:47,name:'Capteur de couleur TCS34725',cat:'capteur',icon:'🎨',img:null,
+    desc:'Détecte la couleur RGB d\'un objet avec une LED blanche intégrée pour un éclairage constant.',
+    specs:[['Sortie','RGB + Clear'],['Interface','I2C'],['LED','Blanche intégrée']],
+    uses:'Tri d\'objets par couleur, robots calibreurs, projets de reconnaissance colorimétrique.'},
+  {id:48,name:'Capteur de courant ACS712',cat:'capteur',icon:'🔺',img:null,
+    desc:'Mesure le courant circulant dans un circuit par effet Hall, sans contact direct avec le conducteur.',
+    specs:[['Plage','±5A / ±20A / ±30A'],['Sortie','Analogique'],['Isolation','Effet Hall']],
+    uses:'Surveillance de consommation électrique, détection de surcharge, monitoring énergétique.'},
+  {id:49,name:'Capteur de flamme IR',cat:'capteur',icon:'🔥',img:null,
+    desc:'Détecte une flamme via son rayonnement infrarouge caractéristique jusqu\'à 1 mètre.',
+    specs:[['Portée','~1m'],['Sortie','Digitale'],['Angle','60°']],
+    uses:'Détecteurs d\'incendie DIY, robots éteignant des bougies, alarmes de sécurité.'},
+  {id:50,name:'Capteur de pluie',cat:'capteur',icon:'🌧️',img:null,
+    desc:'Plaque à pistes conductrices, la résistance chute quand l\'eau fait le pont entre les pistes.',
+    specs:[['Sortie','Analog. + digitale'],['Tension','3.3–5V']],
+    uses:'Stations météo, fermeture automatique de fenêtres/auvents, arrosage intelligent.'},
+  {id:51,name:'Capteur de niveau d\'eau',cat:'capteur',icon:'💧',img:null,
+    desc:'Mesure le niveau d\'un liquide par une série de pistes exposées, signal proportionnel à la hauteur immergée.',
+    specs:[['Sortie','Analogique'],['Tension','3.3–5V'],['Longueur','~4cm']],
+    uses:'Alarmes de débordement, réservoirs connectés, systèmes d\'irrigation.'},
+  {id:52,name:'Capteur de battement cardiaque',cat:'capteur',icon:'❤️',img:null,
+    desc:'Capteur optique (photopléthysmographie) pour mesurer le rythme cardiaque au bout du doigt.',
+    specs:[['Méthode','Optique (PPG)'],['Sortie','Analogique'],['Tension','3.3–5V']],
+    uses:'Projets de santé connectée DIY, montres/bracelets fitness expérimentaux.'},
+  {id:53,name:'Capteur UV ML8511',cat:'capteur',icon:'🌞',img:null,
+    desc:'Mesure l\'intensité du rayonnement ultraviolet, sortie analogique proportionnelle.',
+    specs:[['Plage','UV-A/UV-B'],['Sortie','Analogique'],['Tension','3.3V']],
+    uses:'Stations météo avancées, applications de protection solaire, jardinage.'},
+  {id:54,name:'Capteur de vibration SW-420',cat:'capteur',icon:'📳',img:null,
+    desc:'Détecteur de vibration/choc à bille mobile, sortie tout-ou-rien réglable par potentiomètre.',
+    specs:[['Sortie','Digitale'],['Seuil','Réglable'],['Tension','3.3–5V']],
+    uses:'Alarmes anti-intrusion, détection de chocs sur colis, capteurs de séisme simples.'},
+  {id:55,name:'Capteur de force FSR402',cat:'capteur',icon:'🤏',img:null,
+    desc:'Résistance variable selon la pression appliquée sur sa surface sensible.',
+    specs:[['Plage','0.2–20N'],['Sortie','Analogique (via diviseur)']],
+    uses:'Manettes de jeu à pression, balances simples, interfaces tactiles à force variable.'},
+  {id:56,name:'Capteur de température DS18B20 étanche',cat:'capteur',icon:'🌡️',img:null,
+    desc:'Sonde de température numérique étanche, communication 1-Wire, plusieurs sondes sur un même fil.',
+    specs:[['Précision','±0.5°C'],['Interface','1-Wire'],['Étanche','Oui (sonde inox)']],
+    uses:'Brassage de bière, aquariums, mesure multi-points sur un seul GPIO.'},
+  {id:57,name:'Capteur de qualité d\'air MQ-135',cat:'capteur',icon:'🏭',img:null,
+    desc:'Détecte CO2, ammoniac, benzène et autres polluants pour estimer la qualité de l\'air.',
+    specs:[['Détecte','CO2, NH3, benzène'],['Sortie','Analogique'],['Préchauffage','~20s']],
+    uses:'Purificateurs d\'air connectés, monitoring de qualité d\'air intérieur.'},
+  {id:58,name:'Capteur de proximité capacitif',cat:'capteur',icon:'👋',img:null,
+    desc:'Détecte la présence d\'un objet (même non métallique) par changement de capacité, sans contact.',
+    specs:[['Portée','~10mm'],['Sortie','Digitale'],['Tension','6–36V']],
+    uses:'Détection de niveau dans réservoir fermé, compteurs sans contact, sécurité machine.'},
+  {id:59,name:'Inductances (kit assorti)',cat:'passif',icon:'🌀',img:null,
+    desc:'Kit de bobines/inductances pour filtrage et circuits d\'alimentation à découpage.',
+    specs:[['Plage','1µH – 1mH'],['Valeurs','24'],['Type','Bobinées']],
+    uses:'Filtres d\'alimentation, circuits oscillants, suppression de bruit HF.'},
+  {id:60,name:'Diodes 1N4148 (kit 100 pcs)',cat:'passif',icon:'➡️',img:null,
+    desc:'Petites diodes de commutation rapide, protection et redressement de signaux faibles.',
+    specs:[['Courant max','200mA'],['Tension inverse','75V'],['Type','Commutation rapide']],
+    uses:'Protection de circuits, redressement de signaux logiques, portes logiques diodes.'},
+  {id:61,name:'Diodes Schottky (kit assorti)',cat:'passif',icon:'⏩',img:null,
+    desc:'Diodes à faible chute de tension directe, idéales pour la protection d\'alimentation à haut rendement.',
+    specs:[['Chute directe','~0.3V'],['Courant max','1–3A selon modèle']],
+    uses:'Protection contre inversion de polarité, redressement haute fréquence, circuits solaires.'},
+  {id:62,name:'LED 5mm assorties (100 pcs)',cat:'passif',icon:'🔆',img:null,
+    desc:'Lot de LED simples de différentes couleurs pour indicateurs et signalétique de base.',
+    specs:[['Couleurs','Rouge/vert/jaune/bleu'],['Courant typ.','20mA'],['Boîtier','5mm']],
+    uses:'Indicateurs d\'état, signalétique, apprentissage de l\'électronique de base.'},
+  {id:63,name:'Trimmer/potentiomètre ajustable (kit)',cat:'passif',icon:'🔧',img:null,
+    desc:'Petits potentiomètres à régler une fois avec un tournevis, pour calibrer un circuit.',
+    specs:[['Valeurs','1kΩ – 100kΩ'],['Réglage','Tournevis']],
+    uses:'Calibration de seuils de capteurs, ajustement de contraste LCD, réglages internes.'},
+  {id:64,name:'Module relais 4 canaux',cat:'actionneur',icon:'🔀',img:null,
+    desc:'Comme le relais 1 canal mais avec 4 sorties indépendantes pour piloter plusieurs charges secteur.',
+    specs:[['Canaux','4'],['Charge max','10A @ 250V AC'],['Commande','3.3–5V']],
+    uses:'Domotique multi-appareils, automatisation d\'irrigation à plusieurs vannes.'},
+  {id:65,name:'Driver moteur TB6612FNG',cat:'actionneur',icon:'🛞',img:null,
+    desc:'Alternative moderne et plus efficace au L298N, moins de pertes thermiques, plus compact.',
+    specs:[['Canaux','2'],['Courant/canal','1.2A (3.2A pic)'],['Tension moteur','4.5–13.5V']],
+    uses:'Robots mobiles compacts, projets sur batterie où l\'efficacité compte.'},
+  {id:66,name:'Servomoteur MG996R (haut couple)',cat:'actionneur',icon:'💪',img:null,
+    desc:'Servomoteur robuste à engrenages métal, beaucoup plus de couple que le SG90 standard.',
+    specs:[['Angle','~180°'],['Couple','~11 kg·cm'],['Engrenages','Métal']],
+    uses:'Bras robotiques porteurs de charge, robots quadrupèdes, mécanismes lourds.'},
+  {id:67,name:'Moteur DC à réducteur (TT motor)',cat:'actionneur',icon:'⚙️',img:null,
+    desc:'Moteur courant continu avec boîte de réduction intégrée, monté en standard sur les châssis robots.',
+    specs:[['Tension','3–6V'],['Vitesse','~200rpm'],['Axe','Hexagonal']],
+    uses:'Châssis de robots roulants, voitures DIY, convoyeurs simples.'},
+  {id:68,name:'Électrovanne 12V',cat:'actionneur',icon:'🚰',img:null,
+    desc:'Vanne contrôlée électriquement pour ouvrir/fermer un flux d\'eau ou d\'air via un relais.',
+    specs:[['Tension','12V DC'],['Pression max','0.8 MPa'],['Diamètre','1/2"']],
+    uses:'Arrosage automatique, systèmes hydrauliques DIY, distributeurs de liquide.'},
+  {id:69,name:'Ventilateur PWM 4 fils',cat:'actionneur',icon:'🌬️',img:null,
+    desc:'Ventilateur contrôlable en vitesse via PWM, avec retour tachymétrique.',
+    specs:[['Tension','12V'],['Contrôle','PWM 4 fils'],['Retour vitesse','Tachymètre']],
+    uses:'Refroidissement de boîtiers électroniques, ventilation asservie à la température.'},
+  {id:70,name:'Buzzer passif',cat:'actionneur',icon:'🔔',img:null,
+    desc:'Contrairement au buzzer actif, nécessite un signal PWM pour générer des notes/mélodies.',
+    specs:[['Type','Passif'],['Contrôle','PWM (fréquence variable)'],['Tension','3.3–5V']],
+    uses:'Mélodies et alarmes personnalisées, jeux avec effets sonores, métronomes DIY.'},
+  {id:71,name:'Module laser diode',cat:'actionneur',icon:'🔴',img:null,
+    desc:'Petit module laser rouge pointable, contrôlable on/off depuis un GPIO.',
+    specs:[['Longueur d\'onde','650nm (rouge)'],['Puissance','~5mW'],['Tension','3–5V']],
+    uses:'Pointeurs DIY, détection d\'intrusion (faisceau coupé), projets de mesure optique.'},
+  {id:72,name:'Module relais à état solide (SSR)',cat:'actionneur',icon:'⚡',img:null,
+    desc:'Commutation sans pièce mobile, plus rapide et plus durable qu\'un relais mécanique classique.',
+    specs:[['Charge max','25–40A'],['Commande','3–32V DC'],['Durée de vie','Très longue']],
+    uses:'Contrôle de résistances chauffantes, gradateurs, applications à commutations fréquentes.'},
+  {id:73,name:'Écran e-Paper 2.9"',cat:'affichage',icon:'📰',img:null,
+    desc:'Écran à encre électronique, ne consomme du courant que lors du rafraîchissement, lisible au soleil.',
+    specs:[['Résolution','296×128px'],['Interface','SPI'],['Conso.','Quasi nulle au repos']],
+    uses:'Étiquettes électroniques, affichage météo basse consommation, tableaux d\'info sur batterie.'},
+  {id:74,name:'Matrice LED 8×8 MAX7219',cat:'affichage',icon:'🔲',img:null,
+    desc:'Matrice de 64 LED pilotée par un seul circuit MAX7219, chaînable pour des afficheurs plus grands.',
+    specs:[['LEDs','64 (8×8)'],['Driver','MAX7219'],['Interface','SPI']],
+    uses:'Afficheurs de texte défilant, animations pixel art, scoreboard DIY.'},
+  {id:75,name:'Afficheur 7 segments 4 digits',cat:'affichage',icon:'🔢',img:null,
+    desc:'Module 4 chiffres à LED piloté par TM1637, parfait pour afficher heure, score ou valeur numérique.',
+    specs:[['Digits','4'],['Driver','TM1637'],['Interface','2 fils (CLK/DIO)']],
+    uses:'Horloges DIY, chronomètres, afficheurs de température/score.'},
+  {id:76,name:'Bandeau LED adressable WS2812B',cat:'affichage',icon:'🌈',img:null,
+    desc:'Ruban de LED RGB individuellement adressables, chaque LED a son propre contrôleur intégré.',
+    specs:[['LEDs','60/m (typ.)'],['Contrôle','1 fil (données)'],['Couleurs','16M par LED']],
+    uses:'Éclairage d\'ambiance programmable, décorations animées, indicateurs visuels créatifs.'},
+  {id:77,name:'Écran TFT rond 1.28" GC9A01',cat:'affichage',icon:'⭕',img:null,
+    desc:'Petit écran circulaire couleur, parfait pour des cadrans façon montre ou compteur analogique digital.',
+    specs:[['Résolution','240×240px'],['Forme','Ronde'],['Interface','SPI']],
+    uses:'Montres connectées DIY, cadrans de tableau de bord, jauges visuelles rondes.'},
+  {id:78,name:'Afficheur VFD rétro',cat:'affichage',icon:'💚',img:null,
+    desc:'Écran à tubes fluorescents au look vintage caractéristique vert/bleu, courant dans les vieux appareils HiFi.',
+    specs:[['Type','Tube fluorescent'],['Tension','Plusieurs (besoin alim. dédiée)']],
+    uses:'Projets au look rétro/cyberpunk, répliques d\'appareils vintage, horloges Nixie-like.'},
+  {id:79,name:'Module WiFi ESP-01',cat:'comm',icon:'📡',img:null,
+    desc:'Module WiFi minimaliste à base d\'ESP8266, communication par commandes AT via UART.',
+    specs:[['WiFi','802.11 b/g/n'],['Interface','UART (AT commands)'],['GPIO','2 utilisables']],
+    uses:'Ajouter du WiFi à un Arduino existant, projets IoT ultra basse consommation.'},
+  {id:80,name:'Module CAN BUS MCP2515',cat:'comm',icon:'🚗',img:null,
+    desc:'Permet de communiquer sur un bus CAN, le protocole standard utilisé dans l\'automobile.',
+    specs:[['Protocole','CAN 2.0B'],['Interface vers MCU','SPI'],['Vitesse','jusqu\'à 1Mbps']],
+    uses:'Diagnostic automobile DIY (OBD-II), réseaux de capteurs industriels robustes.'},
+  {id:81,name:'Module Zigbee CC2530',cat:'comm',icon:'🐝',img:null,
+    desc:'Communication maillée basse consommation, les nœuds peuvent relayer les messages entre eux.',
+    specs:[['Protocole','Zigbee (mesh)'],['Portée','~30-100m/saut'],['Conso.','Très faible']],
+    uses:'Réseaux de capteurs domotique étendus, maillage de nœuds sans point central unique.'},
+  {id:82,name:'Module Ethernet W5500',cat:'comm',icon:'🔌',img:null,
+    desc:'Apporte une connexion réseau filaire fiable à un microcontrôleur, sans dépendre du WiFi.',
+    specs:[['Vitesse','10/100 Mbps'],['Interface vers MCU','SPI'],['Pile TCP/IP','Intégrée (hardware)']],
+    uses:'Projets industriels nécessitant une connexion stable, serveurs web embarqués filaires.'},
+  {id:83,name:'Module infrarouge récepteur/émetteur',cat:'comm',icon:'📺',img:null,
+    desc:'Permet de recevoir ou envoyer des signaux infrarouges, comme une télécommande TV.',
+    specs:[['Fréquence porteuse','38kHz typ.'],['Portée','~8-10m']],
+    uses:'Télécommandes universelles DIY, contrôle d\'appareils existants par IR, apprentissage de codes.'},
+  {id:84,name:'Module GSM/GPRS SIM800L',cat:'comm',icon:'📱',img:null,
+    desc:'Permet à un microcontrôleur d\'envoyer des SMS, passer des appels, ou se connecter en GPRS via une carte SIM.',
+    specs:[['Réseau','2G GSM/GPRS'],['Interface','UART'],['Alim.','3.4–4.4V (pic 2A)']],
+    uses:'Alertes par SMS, trackers GPS avec envoi de position, projets sans WiFi/4G disponible.'},
+  {id:85,name:'Module RS485 MAX485',cat:'comm',icon:'🔗',img:null,
+    desc:'Convertit UART en bus RS485, robuste sur de longues distances et environnements industriels.',
+    specs:[['Portée','jusqu\'à 1200m'],['Interface','UART vers RS485'],['Multi-noeuds','Oui (jusqu\'à 32)']],
+    uses:'Réseaux de capteurs industriels longue distance, communication multi-appareils fiable.'},
+  {id:86,name:'Alimentation à découpage 12V 5A',cat:'power',icon:'🔋',img:null,
+    desc:'Bloc d\'alimentation secteur vers 12V DC stabilisé, pour alimenter bandeaux LED ou projets gourmands.',
+    specs:[['Sortie','12V DC / 5A'],['Entrée','100-240V AC'],['Boîtier','Fermé sécurisé']],
+    uses:'Alimentation de bandeaux LED, projets nécessitant plusieurs ampères en continu.'},
+  {id:87,name:'Module solaire panneau 6V 1W',cat:'power',icon:'☀️',img:null,
+    desc:'Petit panneau photovoltaïque pour charger une batterie ou alimenter un capteur en extérieur.',
+    specs:[['Tension','6V'],['Puissance','1W'],['Usage','Charge batterie via régulateur']],
+    uses:'Capteurs autonomes en extérieur, stations météo solaires, projets écologiques.'},
+  {id:88,name:'Batterie LiPo 3.7V 1000mAh',cat:'power',icon:'🔋',img:null,
+    desc:'Batterie lithium-polymère légère et compacte, standard pour les projets portables.',
+    specs:[['Tension','3.7V nominal'],['Capacité','1000mAh'],['Connecteur','JST-PH']],
+    uses:'Robots mobiles, drones, projets portables nécessitant une source autonome légère.'},
+  {id:89,name:'Module boost 5V (MT3608)',cat:'power',icon:'📈',img:null,
+    desc:'Élève une tension faible (ex: 1 pile) vers 5V stable, complémentaire du buck converter.',
+    specs:[['Entrée','2–24V'],['Sortie','jusqu\'à 28V (réglable)'],['Courant max','~2A']],
+    uses:'Alimenter un projet 5V depuis une seule pile AA/LiPo, élévateurs de tension solaire.'},
+  {id:90,name:'Power bank module (PCB 18650)',cat:'power',icon:'🔌',img:null,
+    desc:'Carte à insérer dans un boîtier porte-piles 18650 pour créer une batterie externe USB maison.',
+    specs:[['Sortie','5V USB'],['Pile','18650 (non incluse)'],['Charge','Micro-USB']],
+    uses:'Batteries externes DIY, alimentation portable pour Raspberry Pi/Arduino.'},
+  {id:91,name:'Régulateur linéaire AMS1117 3.3V',cat:'power',icon:'🔧',img:null,
+    desc:'Petit régulateur linéaire simple pour obtenir une tension 3.3V stable depuis une source 5V.',
+    specs:[['Sortie','3.3V fixe'],['Courant max','~800mA'],['Type','Linéaire (dissipe en chaleur)']],
+    uses:'Alimenter des modules 3.3V depuis une alim 5V, circuits de petite puissance.'},
+  {id:92,name:'Encodeur rotatif KY-040',cat:'interface',icon:'🎛️',img:null,
+    desc:'Bouton rotatif sans fin avec détente, génère des impulsions à chaque cran, souvent avec bouton poussoir intégré.',
+    specs:[['Type','Quadrature'],['Bouton','Intégré (poussoir)'],['Tension','5V']],
+    uses:'Navigation de menus, réglage de volume/valeur sans limite, interfaces utilisateur précises.'},
+  {id:93,name:'Capteur tactile capacitif TTP223',cat:'interface',icon:'👆',img:null,
+    desc:'Remplace un bouton mécanique par une zone tactile, déclenche au simple effleurement.',
+    specs:[['Type','Capacitif'],['Sortie','Digitale'],['Tension','2–5.5V']],
+    uses:'Interfaces sans pièce mobile, panneaux de contrôle élégants, boutons étanches.'},
+  {id:94,name:'Module RTC DS3231',cat:'interface',icon:'⏰',img:null,
+    desc:'Horloge temps réel très précise avec pile de sauvegarde, garde l\'heure même hors tension.',
+    specs:[['Précision','±2ppm (~1min/an)'],['Interface','I2C'],['Pile','CR2032 backup']],
+    uses:'Horloges et réveils DIY, horodatage de logs, programmateurs (arrosage, éclairage).'},
+  {id:95,name:'Module carte SD',cat:'interface',icon:'💾',img:null,
+    desc:'Lecteur/écrivain de carte SD pour stocker des données ou lire des fichiers depuis un microcontrôleur.',
+    specs:[['Interface','SPI'],['Format','SD/microSD'],['Tension','3.3–5V (logique niveau)']],
+    uses:'Data loggers, lecture de fichiers de configuration, stockage de logs de capteurs.'},
+  {id:96,name:'Lecteur d\'empreinte digitale',cat:'interface',icon:'👆',img:null,
+    desc:'Capteur optique capable d\'enregistrer et reconnaître des empreintes digitales en local.',
+    specs:[['Méthode','Optique'],['Interface','UART'],['Capacité','jusqu\'à 1000 empreintes']],
+    uses:'Serrures biométriques DIY, systèmes de pointage, contrôle d\'accès sécurisé.'},
+  {id:97,name:'Module afficheur tactile résistif',cat:'interface',icon:'✋',img:null,
+    desc:'Couche tactile à ajouter sur un écran TFT pour permettre une interaction au doigt ou au stylet.',
+    specs:[['Type','Résistif 4 fils'],['Interface','Analogique/SPI selon module']],
+    uses:'Interfaces graphiques interactives, kiosques DIY, claviers virtuels à l\'écran.'},
+  {id:98,name:'Module mini clavier 12 touches',cat:'interface',icon:'☎️',img:null,
+    desc:'Clavier téléphone-style 3×4, alternative compacte au clavier matriciel 4×4.',
+    specs:[['Touches','12'],['Connexion','7 fils (matrice)']],
+    uses:'Digicodes compacts, interfaces de saisie numérique simples, verrous DIY.'},
+  {id:99,name:'Microphone MAX9814 (gain auto)',cat:'capteur',icon:'🎤',img:null,
+    desc:'Micro électret avec amplificateur à gain automatique, sortie analogique exploitable directement.',
+    specs:[['Sortie','Analogique'],['Gain','Auto (AGC)'],['Tension','2.7–5.5V']],
+    uses:'Reconnaissance de son, VU-mètres, déclencheurs sonores (clap detector).'},
+  {id:100,name:'Capteur de champ magnétique (Hall) A3144',cat:'capteur',icon:'🧲',img:null,
+    desc:'Détecte la présence d\'un champ magnétique, sortie tout-ou-rien quand un aimant s\'approche.',
+    specs:[['Type','Effet Hall'],['Sortie','Digitale'],['Tension','4.5–24V']],
+    uses:'Capteurs de fin de course sans contact, compteurs de tours (roue + aimant), détecteurs de porte.'},
+  {id:101,name:'Capteur de choc/impact piézo',cat:'capteur',icon:'💥',img:null,
+    desc:'Élément piézoélectrique générant une tension lors d\'un impact ou d\'une vibration.',
+    specs:[['Type','Piézoélectrique'],['Sortie','Analogique (tension générée)']],
+    uses:'Détecteurs de bris de vitre DIY, capteurs de frappe (batterie électronique), alarmes anti-choc.'},
+  {id:102,name:'Bras articulé robotique (kit 4 servos)',cat:'actionneur',icon:'🦾',img:null,
+    desc:'Kit mécanique en acrylique avec 4 servomoteurs pour construire un petit bras robotisé.',
+    specs:[['Axes','4 (base, épaule, coude, pince)'],['Servos requis','4× SG90/MG90S']],
+    uses:'Apprentissage de la robotique, bras de tri/préhension, projets de cinématique.'},
+  {id:103,name:'Châssis robot 2 roues motrices',cat:'actionneur',icon:'🚙',img:null,
+    desc:'Plateforme mécanique en acrylique avec 2 moteurs DC et roues, base classique pour robot mobile.',
+    specs:[['Moteurs inclus','2× TT motor'],['Matériau','Acrylique'],['Roue libre','1 (avant)']],
+    uses:'Robots suiveurs de ligne, robots évitant les obstacles, premiers projets de robotique mobile.'},
+  {id:104,name:'Module Peltier (TEC1-12706)',cat:'actionneur',icon:'❄️',img:null,
+    desc:'Module thermoélectrique qui crée une différence de température entre ses deux faces sous tension.',
+    specs:[['Tension','12V'],['Courant max','~6A'],['ΔT max','~70°C']],
+    uses:'Mini réfrigérateurs DIY, refroidissement de composants, générateurs thermoélectriques.'},
+  {id:105,name:'Kit de soudure (fer + accessoires)',cat:'passif',icon:'🛠️',img:null,
+    desc:'Fer à souder réglable avec étain, pompe à dessouder et pince, l\'essentiel pour assembler ses montages.',
+    specs:[['Puissance','~60W réglable'],['Inclus','Étain, pompe, support']],
+    uses:'Soudure de composants sur breadboard/PCB, réparations, finalisation de projets permanents.'},
+];
+
+let curCat='all';
+let curSearch='';
+
+function mediaHTML(p,size){
+  const fb=`<div class="ic-fallback">${p.icon}</div>`;
+  if(!p.img) return fb;
+  const fbEscaped=fb.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+  return `<img src="${p.img}?width=${size}" alt="${p.name}" loading="lazy"
+    onerror="this.parentElement.innerHTML='${fbEscaped}'">`;
+}
+
+function render(){
+  const g=document.getElementById('grid');
+  const list=PARTS.filter(p=>{
+    const mc=curCat==='all'||p.cat===curCat;
+    const ms=p.name.toLowerCase().includes(curSearch)||p.desc.toLowerCase().includes(curSearch);
+    return mc&&ms;
+  });
+  if(!list.length){
+    g.innerHTML=`<div class="empty"><div class="empty-icon">🔍</div><p>Aucune composante trouvée.</p></div>`;
+    return;
+  }
+  g.innerHTML=list.map(p=>`
+    <div class="card" id="c${p.id}" onclick="openDetail(${p.id})">
+      <span class="ask-chip" onclick="event.stopPropagation();askAbout(${p.id})">Demander à l'IA</span>
+      <div class="card-media">${mediaHTML(p,200)}</div>
+      <div class="card-body">
+        <div class="card-cat">${catLabel(p.cat)}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          ${p.specs.slice(0,2).map(s=>`<span class="spec-chip">${s[1]}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function catLabel(c){
+  return{micro:'Microcontrôleur',capteur:'Capteur',passif:'Passif',affichage:'Affichage',comm:'Communication',power:'Alimentation',actionneur:'Actionneur',interface:'Interface'}[c]||c;
+}
+
+function setCat(btn,cat){
+  curCat=cat;
+  document.querySelectorAll('.filt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+function doSearch(){
+  curSearch=document.getElementById('searchInput').value.toLowerCase();
+  render();
+}
+
+// ── DETAIL MODAL ──
+function openDetail(id){
+  const p=PARTS.find(x=>x.id===id);
+  const card=document.getElementById('detailCard');
+  card.innerHTML=`
+    <div class="detail-media">
+      ${mediaHTML(p,420)}
+      <button class="detail-close" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-cat">${catLabel(p.cat)}</div>
+      <div class="detail-name">${p.name}</div>
+      <div class="detail-desc">${p.desc}</div>
+      <div class="detail-section-label">Caractéristiques</div>
+      <div class="spec-table">
+        ${p.specs.map(s=>`<div class="spec-row"><div class="k">${s[0]}</div><div class="v">${s[1]}</div></div>`).join('')}
+      </div>
+      <div class="detail-section-label">Pour quels projets</div>
+      <div class="uses-text">${p.uses}</div>
+      <button class="detail-ask" onclick="closeDetail();askAbout(${p.id})">💬 Demander à l'assistant</button>
+    </div>
+  `;
+  document.getElementById('detailOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function askAbout(id){
+  const p=PARTS.find(x=>x.id===id);
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('highlight'));
+  const el=document.getElementById('c'+id);
+  if(el){el.classList.add('highlight');el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  const q=`Parle-moi du ${p.name} — pour quel type de projet c'est utile et comment on l'utilise?`;
+  const isMobile=window.innerWidth<900;
+  if(isMobile){
+    openMobileChat();
+    setMode('m','chat');
+    setTimeout(()=>{document.getElementById('inputM').value=q;sendMsg('m')},300);
+  }else{
+    setMode('d','chat');
+    document.getElementById('inputD').value=q;
+    sendMsg('d');
+  }
+}
+
+// ── CHAT ──
+function grow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px'}
+function handleKey(e,side){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg(side)}}
+function quickSend(t,side){setMode(side,'chat');document.getElementById('input'+side.toUpperCase()).value=t;sendMsg(side)}
+
+function addMsg(side,role,html){
+  const c=document.getElementById('msgs'+side.toUpperCase());
+  const d=document.createElement('div');
+  d.className='m '+role;
+  d.innerHTML=`<div class="m-av">${role==='ai'?'🤖':'👤'}</div><div class="m-bub">${html}</div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function showTyping(side){
+  const c=document.getElementById('msgs'+side.toUpperCase());
+  const d=document.createElement('div');
+  d.className='m ai';d.id='typ'+side;
+  d.innerHTML=`<div class="m-av">🤖</div><div class="m-bub"><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function rmTyping(side){const e=document.getElementById('typ'+side);if(e)e.remove();}
+
+function buildSystemPrompt(){
+  const cat=PARTS.map(p=>`[${p.id}] ${p.name} (${catLabel(p.cat)}) — ${p.specs.map(s=>s[0]+': '+s[1]).join(', ')} — ${p.desc} Usage: ${p.uses}`).join('\n');
+  return `Tu es l'assistant d'ElectroBase, un site encyclopédique (PAS une boutique) sur les composants électroniques.
+Ton rôle: aider la personne à comprendre quel composant correspond à son besoin, et expliquer les différences entre options proches (ex: ESP32 vs STM32 vs Arduino Mega) quand c'est pertinent.
+Réponds en français (ou en darija tunisienne si la personne écrit en darija/arabizi). Sois précis, concis, pédagogique.
+Quand tu mentionnes une pièce du catalogue, écris son nom exact entre **doubles astérisques**.
+Ne recommande que des pièces du catalogue si possible. Si plusieurs options conviennent, compare-les brièvement (1 ligne chacune) plutôt que d'en jeter une liste brute.
+
+Catalogue (105 pièces):\n${cat}`;
+}
+
+async function callClaude(userText, systemPrompt){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-6',max_tokens:1200,
+      system:systemPrompt,
+      messages:[{role:'user',content:userText}]
+    })
+  });
+  const data=await r.json();
+  let reply=data.content?.[0]?.text||'Désolé, une erreur est survenue.';
+  reply=reply.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  return reply;
+}
+
+function recsHTML(reply){
+  const mentioned=PARTS.filter(p=>reply.includes(p.name));
+  let recs='';
+  if(mentioned.length&&mentioned.length<=5){
+    recs=mentioned.map(p=>`
+      <div class="rec" onclick="openDetail(${p.id})">
+        <span class="rec-ic">${p.icon}</span>
+        <div><div class="rec-nm">${p.name}</div><div class="rec-pr">${catLabel(p.cat)} — voir la fiche ↗</div></div>
+      </div>`).join('');
+  }
+  return {recs,mentioned};
+}
+
+function highlightMentioned(mentioned){
+  if(!mentioned.length)return;
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('highlight'));
+  mentioned.forEach(p=>{
+    const el=document.getElementById('c'+p.id);
+    if(el){el.classList.add('highlight');setTimeout(()=>el.classList.remove('highlight'),5000);}
+  });
+}
+
+async function sendMsg(side){
+  const inp=document.getElementById('input'+side.toUpperCase());
+  const btn=document.getElementById('send'+side.toUpperCase());
+  const text=inp.value.trim();
+  if(!text)return;
+  addMsg(side,'u',text.replace(/</g,'&lt;'));
+  inp.value='';inp.style.height='auto';
+  btn.disabled=true;showTyping(side);
+
+  try{
+    const reply=await callClaude(text,buildSystemPrompt());
+    rmTyping(side);
+    const {recs,mentioned}=recsHTML(reply);
+    addMsg(side,'ai',reply+recs);
+    highlightMentioned(mentioned);
+  }catch(e){
+    rmTyping(side);
+    addMsg(side,'ai','⚠️ Erreur de connexion. Réessaie.');
+  }
+  btn.disabled=false;
+}
+
+// ── MODE TABS (discussion / guide) ──
+function setMode(side,mode){
+  const su=side.toUpperCase();
+  document.getElementById('tabChat'+su).classList.toggle('on',mode==='chat');
+  document.getElementById('tabGuide'+su).classList.toggle('on',mode==='guide');
+  document.getElementById('modeChat'+su).style.display=mode==='chat'?'':'none';
+  document.getElementById('modeGuide'+su).style.display=mode==='guide'?'':'none';
+}
+
+function askGuideTopic(question){
+  const isMobile=window.innerWidth<900;
+  const side=isMobile?'m':'d';
+  if(isMobile)openMobileChat();
+  setMode(side,'chat');
+  setTimeout(()=>{
+    document.getElementById('input'+side.toUpperCase()).value=question;
+    sendMsg(side);
+  },isMobile?300:0);
+}
+
+// ── GUIDE DE CHOIX PAR SPECS ──
+function toggleGuideTag(el){
+  el.classList.toggle('on');
+}
+
+function submitGuide(side){
+  const su=side.toUpperCase();
+  const cat=document.getElementById('guideCat'+su).value;
+  const tagsEls=document.querySelectorAll('#guideTags'+su+' .guide-tag.on');
+  const tags=Array.from(tagsEls).map(t=>t.dataset.v);
+  const need=document.getElementById('guideNeed'+su).value.trim();
+
+  if(!need&&!tags.length){
+    showToast('Décris ton besoin ou choisis au moins un mot-clé');
+    return;
+  }
+
+  let prompt=`Je cherche un composant`;
+  if(cat)prompt+=` dans la catégorie "${catLabel(cat)}"`;
+  prompt+='.';
+  if(tags.length)prompt+=` Contraintes: ${tags.join(', ')}.`;
+  if(need)prompt+=` Besoin précis: ${need}`;
+  prompt+=`\n\nCompare 2 à 4 options pertinentes du catalogue dans un format structuré: pour chaque option, donne le nom en gras, un avantage clé, et une limite/compromis. Termine par une recommandation principale en une phrase.`;
+
+  const resBox=document.getElementById('guideResult'+su);
+  resBox.innerHTML=`<div class="m ai"><div class="m-av">🤖</div><div class="m-bub"><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div></div></div>`;
+
+  callClaude(prompt,buildSystemPrompt()).then(reply=>{
+    const {recs,mentioned}=recsHTML(reply);
+    resBox.innerHTML=`
+      <div class="guide-result">
+        <div class="guide-result-head">Recommandations</div>
+        <div class="m ai"><div class="m-av">🤖</div><div class="m-bub">${reply}${recs}</div></div>
+      </div>`;
+    highlightMentioned(mentioned);
+  }).catch(()=>{
+    resBox.innerHTML=`<div class="m ai"><div class="m-av">🤖</div><div class="m-bub">⚠️ Erreur de connexion. Réessaie.</div></div>`;
+  });
+}
+
+// ── FAQ ──
+function toggleFaq(el){
+  const item=el.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// ── CONTACT ──
+function sendContact(){
+  const t=document.getElementById('contactMsg');
+  if(!t.value.trim()){showToast('Écris un message avant d\'envoyer');return;}
+  t.value='';
+  showToast('Message envoyé — merci !');
+}
+
+function openMobileChat(){document.getElementById('chatOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeMobileChat(e){
+  if(!e||e.target===document.getElementById('chatOverlay')){
+    document.getElementById('chatOverlay').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+document.querySelectorAll('.guide-tags').forEach(box=>{
+  box.addEventListener('click',e=>{
+    const tag=e.target.closest('.guide-tag');
+    if(tag)toggleGuideTag(tag);
+  });
+});
+
+// scroll-spy nav
+const navSections=['grid','guides','about','faq','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+const navLinks=document.querySelectorAll('.nav-link');
+function updateActiveNav(){
+  let current=navSections[0]?.id;
+  navSections.forEach(s=>{if(window.scrollY+120>=s.offsetTop)current=s.id;});
+  navLinks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+current));
+}
+window.addEventListener('scroll',updateActiveNav,{passive:true});
+
+render();
+</script>
+</body>
+</html>
